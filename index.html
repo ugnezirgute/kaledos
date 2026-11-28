@@ -151,7 +151,7 @@
           </h1>
 
           <p class="text-lg sm:text-xl text-stone-700 leading-relaxed mb-8">
-            Atėjo metas sužinoti, kam šiemet dovanosi Kalėdų dovaną.
+            Kalėdų Senelis tau paruošė slaptą užduotį.
           </p>
 
           <!-- Vienintelis didelis ir aiškus mygtukas -->
@@ -184,7 +184,7 @@
           </div>
 
           <p class="text-lg sm:text-xl text-stone-600 font-semibold mb-3">
-            Šiemet dovaną dovanosi:
+            Šiais metais dovaną ruoši:
           </p>
 
           <!-- Didelis, ryškus ištraukto žmogaus vardas -->
@@ -199,6 +199,10 @@
             <span>Dovanos biudžetas:</span>
             <span id="budget-display" class="text-cranberry">20 €</span>
           </div>
+
+          <p class="text-base sm:text-lg text-stone-500 font-semibold mt-6">
+            Išsaugok šį vardą paslaptyje!
+          </p>
         </div>
 
         <!-- Sugadintos / neteisingos nuorodos pranešimas -->
@@ -255,39 +259,38 @@
         <!-- Nustatymų dalis -->
         <div id="setup-container" class="space-y-7">
 
-          <!-- 1 skyrius: Dalyviai -->
+          <!-- 1 skyrius: Dalyviai (Vardas + Kreipinys) -->
           <div class="bg-white/80 rounded-2xl p-5 border border-stone-200/80">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <h2 class="font-serif text-xl font-bold text-pine-mid">
                 1. Dalyviai
               </h2>
               <span id="participant-count-badge" class="text-sm font-bold px-3 py-1 rounded-full bg-gold-soft text-pine-mid">
-                Pridėta: 0 (reikia bent 3)
+                Užpildyta: 0 (reikia bent 3)
               </span>
             </div>
+            <p class="text-sm text-stone-600 mb-4">
+              Įrašykite vardą (kas matysis ištraukus) ir kreipinį (pvz., „Labas, Vytautai!“). Jei kreipinį paliksite tuščią, bus naudojamas pagrindinis vardas.
+            </p>
 
-            <div class="flex flex-col sm:flex-row gap-2.5">
-              <input
-                id="participant-input"
-                type="text"
-                placeholder="Pvz., Močiutė Ona, Jonas..."
-                maxlength="40"
-                autocomplete="off"
-                class="flex-1 px-4 py-3 rounded-xl border border-stone-300 bg-white text-stone-800 text-base focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold"
-              />
-              <button
-                id="add-participant-btn"
-                type="button"
-                class="btn-festive px-6 py-3 rounded-xl bg-pine-mid hover:bg-pine-light text-white font-bold text-base cursor-pointer shrink-0"
-              >
-                Pridėti
-              </button>
+            <!-- Stulpelių antraštės didesniems ekranams -->
+            <div class="hidden sm:grid sm:grid-cols-12 gap-2.5 px-1 mb-1.5 text-xs font-bold uppercase tracking-wide text-stone-500">
+              <div class="sm:col-span-5">Vardas (ką ištrauks)</div>
+              <div class="sm:col-span-6">Kreipinys („Labas, ...“)</div>
+              <div class="sm:col-span-1"></div>
             </div>
 
-            <!-- Dalyvių sąrašas (žetonai / chips) -->
-            <div id="participants-list" class="flex flex-wrap gap-2 mt-4">
-              <p class="text-stone-400 text-sm italic">Kol kas nepridėta nė vieno šeimos nario.</p>
-            </div>
+            <!-- Dalyvių eilučių sąrašas -->
+            <div id="participants-rows" class="space-y-2.5"></div>
+
+            <!-- Mygtukas pridėti naują eilutę -->
+            <button
+              id="add-participant-btn"
+              type="button"
+              class="btn-festive mt-4 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-pine-mid hover:bg-pine-light text-white font-bold text-sm sm:text-base cursor-pointer inline-flex items-center justify-center gap-2"
+            >
+              <span>+ Pridėti dalyvį</span>
+            </button>
           </div>
 
           <!-- 2 skyrius: Išimtys -->
@@ -341,33 +344,9 @@
                 class="mt-1 w-5 h-5 rounded accent-cranberry cursor-pointer shrink-0"
               />
               <span class="text-sm sm:text-base text-stone-700 font-semibold leading-snug">
-                Neleisti abipusių porų (kad du žmonės neištrauktų vienas kito tarpusavyje)
+                Neleisti, kad du žmonės ištrauktų vienas kito (abipusių porų draudimas)
               </span>
             </label>
-          </div>
-
-          <!-- 3 skyrius: Biudžetas -->
-          <div class="bg-white/80 rounded-2xl p-5 border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <h2 class="font-serif text-xl font-bold text-pine-mid">
-                3. Dovanos biudžetas
-              </h2>
-              <p class="text-sm text-stone-600">
-                Ši suma bus rodoma dalyviams atplėšus voką.
-              </p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <input
-                id="budget-input"
-                type="number"
-                min="1"
-                max="10000"
-                value="20"
-                class="w-24 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-800 text-lg font-bold text-center focus:outline-none focus:ring-2 focus:ring-gold"
-                aria-label="Dovanos biudžetas eurais"
-              />
-              <span class="text-xl font-bold text-pine-mid">€</span>
-            </div>
           </div>
 
           <!-- Pagrindinis burtų traukimo mygtukas -->
@@ -379,7 +358,7 @@
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
             </svg>
-            <span>Ištraukti burtus ir sukurti nuorodas</span>
+            <span>Ištraukti burtus</span>
           </button>
         </div>
 
@@ -445,32 +424,20 @@
       'use strict';
 
       /* =========================================================================
-         1. ŠIFRAVIMAS IR DEŠIFRAVIMAS (UTF-8 lietuviškoms raidėms + XOR + Base64)
+         1. KODAVIMAS IR DEKODAVIMAS (UTF-8 palaikantis URL-safe Base64)
          ========================================================================= */
-      const SECRET_KEY = 'KaleduSenelis2026!Slaptas';
 
       /**
-       * Užkoduoja duomenų objektą į URL saugią, žmogui neįskaitomą eilutę.
+       * Užkoduoja duomenų objektą { g: kreipinys, r: isitrauktoVardas } į URL saugią Base64 eilutę.
        * Palaiko visas lietuviškas raides (ą, č, ę, ė, į, š, ų, ū, ž).
        */
       function encodePayload(data) {
         const jsonStr = JSON.stringify(data);
-        const encoder = new TextEncoder();
-        const bytes = encoder.encode(jsonStr);
-        const keyBytes = encoder.encode(SECRET_KEY);
-
-        const obfuscated = new Uint8Array(bytes.length);
-        for (let i = 0; i < bytes.length; i++) {
-          const k = keyBytes[i % keyBytes.length];
-          obfuscated[i] = bytes[i] ^ k ^ ((i * 31) & 0xff);
-        }
-
+        const bytes = new TextEncoder().encode(jsonStr);
         let binary = '';
-        for (let i = 0; i < obfuscated.length; i++) {
-          binary += String.fromCharCode(obfuscated[i]);
+        for (let i = 0; i < bytes.length; i++) {
+          binary += String.fromCharCode(bytes[i]);
         }
-
-        // URL-safe Base64 (be +, /, =)
         return btoa(binary)
           .replace(/\+/g, '-')
           .replace(/\//g, '_')
@@ -490,25 +457,14 @@
           }
 
           const binary = atob(base64);
-          const obfuscated = new Uint8Array(binary.length);
+          const bytes = new Uint8Array(binary.length);
           for (let i = 0; i < binary.length; i++) {
-            obfuscated[i] = binary.charCodeAt(i);
+            bytes[i] = binary.charCodeAt(i);
           }
 
-          const encoder = new TextEncoder();
-          const keyBytes = encoder.encode(SECRET_KEY);
-          const bytes = new Uint8Array(obfuscated.length);
-
-          for (let i = 0; i < obfuscated.length; i++) {
-            const k = keyBytes[i % keyBytes.length];
-            bytes[i] = obfuscated[i] ^ k ^ ((i * 31) & 0xff);
-          }
-
-          const decoder = new TextDecoder('utf-8', { fatal: true });
-          const jsonStr = decoder.decode(bytes);
+          const jsonStr = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
           const parsed = JSON.parse(jsonStr);
 
-          // Patikriname, ar yra visi būtini laukai
           if (
             !parsed ||
             typeof parsed.g !== 'string' ||
@@ -520,9 +476,8 @@
           }
 
           return {
-            giver: parsed.g,
+            greetingName: parsed.g,
             receiver: parsed.r,
-            budget: parsed.b !== undefined && parsed.b !== null ? String(parsed.b) : '20',
           };
         } catch (err) {
           return null;
@@ -617,10 +572,23 @@
       /* =========================================================================
          3. BŪSENA IR DOM ELEMENTAI
          ========================================================================= */
+      const PLACEHOLDERS = [
+        { name: 'Pvz., Vytautas', greeting: 'Pvz., Vytautai' },
+        { name: 'Pvz., Ona', greeting: 'Pvz., Ona' },
+        { name: 'Pvz., Jonas', greeting: 'Pvz., Jonai' },
+        { name: 'Pvz., Emilija', greeting: 'Pvz., Emilija' },
+      ];
+
+      let nextRowId = 1;
       const state = {
-        participants: [],
+        // Kiekvienas dalyvis: { id, name, greeting }
+        rows: [
+          { id: nextRowId++, name: '', greeting: '' },
+          { id: nextRowId++, name: '', greeting: '' },
+          { id: nextRowId++, name: '', greeting: '' },
+        ],
         exclusions: [], // masyvas porų: [vardasA, vardasB]
-        results: [],    // [{ giver, receiver, url, copied }]
+        results: [],    // [{ giverName, url, copied }]
       };
 
       // Vaizdų konteineriai
@@ -642,9 +610,8 @@
       const setupContainer = document.getElementById('setup-container');
       const resultsContainer = document.getElementById('results-container');
 
-      const participantInput = document.getElementById('participant-input');
+      const participantsRowsEl = document.getElementById('participants-rows');
       const addParticipantBtn = document.getElementById('add-participant-btn');
-      const participantsList = document.getElementById('participants-list');
       const participantCountBadge = document.getElementById('participant-count-badge');
 
       const exclusionA = document.getElementById('exclusion-a');
@@ -653,7 +620,6 @@
       const exclusionsList = document.getElementById('exclusions-list');
       const noMutualCheckbox = document.getElementById('no-mutual-checkbox');
 
-      const budgetInput = document.getElementById('budget-input');
       const drawBtn = document.getElementById('draw-btn');
       const linksList = document.getElementById('links-list');
       const redrawBtn = document.getElementById('redraw-btn');
@@ -664,8 +630,17 @@
       const confirmOkBtn = document.getElementById('confirm-ok-btn');
 
       /* =========================================================================
-         4. PAGALBINĖS FUNKCIJOS (Pranešimai, Kopijavimas)
+         4. PAGALBINĖS FUNKCIJOS (Pranešimai, Kopijavimas, Sąrašas)
          ========================================================================= */
+      function getValidParticipants() {
+        return state.rows
+          .map((row) => ({
+            name: row.name.trim(),
+            greeting: row.greeting.trim() || row.name.trim(),
+          }))
+          .filter((p) => p.name.length > 0);
+      }
+
       function showAlert(message) {
         organizerAlertText.textContent = message;
         organizerAlert.classList.remove('hidden');
@@ -705,51 +680,101 @@
       /* =========================================================================
          5. ORGANIZATORIAUS SĄSAJOS ATVAIZDAVIMAS
          ========================================================================= */
-      function renderParticipants() {
-        const count = state.participants.length;
+      function updateCountAndExclusions() {
+        const valid = getValidParticipants();
+        const validNames = valid.map((p) => p.name);
+        const count = valid.length;
+
         if (count < 3) {
-          participantCountBadge.textContent = `Pridėta: ${count} (reikia bent 3)`;
+          participantCountBadge.textContent = `Užpildyta: ${count} (reikia bent 3)`;
           participantCountBadge.className = 'text-sm font-bold px-3 py-1 rounded-full bg-gold-soft text-pine-mid';
         } else {
-          participantCountBadge.textContent = `Pridėta: ${count}`;
+          participantCountBadge.textContent = `Užpildyta: ${count}`;
           participantCountBadge.className = 'text-sm font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900';
         }
 
-        participantsList.innerHTML = '';
+        // Pašaliname išimtis, jei ištrintas ar pakeistas žmogaus vardas
+        state.exclusions = state.exclusions.filter(
+          ([a, b]) => validNames.includes(a) && validNames.includes(b)
+        );
 
-        if (count === 0) {
-          const emptyMsg = document.createElement('p');
-          emptyMsg.className = 'text-stone-400 text-sm italic';
-          emptyMsg.textContent = 'Kol kas nepridėta nė vieno šeimos nario.';
-          participantsList.appendChild(emptyMsg);
-        } else {
-          state.participants.forEach((name, index) => {
-            const chip = document.createElement('span');
-            chip.className =
-              'inline-flex items-center gap-2 pl-3.5 pr-2 py-1.5 rounded-full bg-gold-soft/80 border border-gold/40 text-pine-mid font-bold text-sm sm:text-base';
-
-            const textSpan = document.createElement('span');
-            textSpan.textContent = name;
-
-            const removeBtn = document.createElement('button');
-            removeBtn.type = 'button';
-            removeBtn.className =
-              'w-6 h-6 rounded-full hover:bg-cranberry hover:text-white text-stone-500 flex items-center justify-center transition-colors cursor-pointer font-bold leading-none';
-            removeBtn.setAttribute('aria-label', `Pašalinti ${name}`);
-            removeBtn.textContent = '×';
-            removeBtn.addEventListener('click', () => removeParticipant(index));
-
-            chip.appendChild(textSpan);
-            chip.appendChild(removeBtn);
-            participantsList.appendChild(chip);
-          });
-        }
-
-        renderExclusionSelects();
+        renderExclusionSelects(validNames);
         renderExclusions();
       }
 
-      function renderExclusionSelects() {
+      function renderParticipantRows() {
+        participantsRowsEl.innerHTML = '';
+
+        state.rows.forEach((row, index) => {
+          const ph = PLACEHOLDERS[index % PLACEHOLDERS.length];
+
+          const rowEl = document.createElement('div');
+          rowEl.className = 'grid grid-cols-1 sm:grid-cols-12 gap-2 items-center bg-parchment/70 sm:bg-transparent p-3 sm:p-0 rounded-xl border border-stone-200/70 sm:border-0';
+
+          // 1. Vardo laukelis
+          const nameInput = document.createElement('input');
+          nameInput.type = 'text';
+          nameInput.value = row.name;
+          nameInput.placeholder = ph.name;
+          nameInput.maxLength = 40;
+          nameInput.autocomplete = 'off';
+          nameInput.setAttribute('aria-label', `Dalyvio ${index + 1} vardas`);
+          nameInput.className =
+            'sm:col-span-5 w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-800 text-base focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold';
+          nameInput.addEventListener('input', (e) => {
+            row.name = e.target.value;
+            hideAlert();
+            updateCountAndExclusions();
+          });
+
+          // 2. Kreipinio laukelis
+          const greetingInput = document.createElement('input');
+          greetingInput.type = 'text';
+          greetingInput.value = row.greeting;
+          greetingInput.placeholder = ph.greeting;
+          greetingInput.maxLength = 40;
+          greetingInput.autocomplete = 'off';
+          greetingInput.setAttribute('aria-label', `Dalyvio ${index + 1} kreipinys`);
+          greetingInput.className =
+            'sm:col-span-6 w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-800 text-base focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold';
+          greetingInput.addEventListener('input', (e) => {
+            row.greeting = e.target.value;
+            hideAlert();
+          });
+
+          // 3. Pašalinimo mygtukas
+          const removeWrapper = document.createElement('div');
+          removeWrapper.className = 'sm:col-span-1 flex justify-end sm:justify-center';
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className =
+            'w-9 h-9 rounded-xl bg-stone-100 hover:bg-cranberry hover:text-white text-stone-500 flex items-center justify-center transition-colors cursor-pointer font-bold text-lg leading-none';
+          removeBtn.setAttribute('aria-label', 'Pašalinti eilutę');
+          removeBtn.textContent = '×';
+          removeBtn.addEventListener('click', () => {
+            if (state.rows.length <= 1) {
+              row.name = '';
+              row.greeting = '';
+            } else {
+              state.rows.splice(index, 1);
+            }
+            hideAlert();
+            renderParticipantRows();
+          });
+
+          removeWrapper.appendChild(removeBtn);
+
+          rowEl.appendChild(nameInput);
+          rowEl.appendChild(greetingInput);
+          rowEl.appendChild(removeWrapper);
+          participantsRowsEl.appendChild(rowEl);
+        });
+
+        updateCountAndExclusions();
+      }
+
+      function renderExclusionSelects(validNames) {
         const prevA = exclusionA.value;
         const prevB = exclusionB.value;
 
@@ -760,7 +785,7 @@
           defaultOpt.textContent = idx === 0 ? 'Pirmas žmogus...' : 'Antras žmogus...';
           select.appendChild(defaultOpt);
 
-          state.participants.forEach((name) => {
+          validNames.forEach((name) => {
             const opt = document.createElement('option');
             opt.value = name;
             opt.textContent = name;
@@ -768,8 +793,8 @@
           });
         });
 
-        if (state.participants.includes(prevA)) exclusionA.value = prevA;
-        if (state.participants.includes(prevB)) exclusionB.value = prevB;
+        if (validNames.includes(prevA)) exclusionA.value = prevA;
+        if (validNames.includes(prevB)) exclusionB.value = prevB;
       }
 
       function renderExclusions() {
@@ -819,7 +844,7 @@
 
           const nameText = document.createElement('span');
           nameText.className = 'font-bold text-lg text-pine-mid break-words';
-          nameText.textContent = item.giver;
+          nameText.textContent = item.giverName;
 
           nameEl.appendChild(badge);
           nameEl.appendChild(nameText);
@@ -851,37 +876,16 @@
       /* =========================================================================
          6. ORGANIZATORIAUS VEIKSMAI
          ========================================================================= */
-      function addParticipant() {
+      function addParticipantRow() {
         hideAlert();
-        const raw = participantInput.value.trim();
-        if (!raw) return;
+        state.rows.push({ id: nextRowId++, name: '', greeting: '' });
+        renderParticipantRows();
 
-        // Tikriname, ar toks vardas jau yra (nepaisant didžiųjų/mažųjų raidžių)
-        const exists = state.participants.some(
-          (p) => p.toLocaleLowerCase('lt') === raw.toLocaleLowerCase('lt')
-        );
-
-        if (exists) {
-          showAlert(`Dalyvis „${raw}“ jau yra sąraše. Jei yra du žmonės tokiu pat vardu, pridėkite pavardės raidę ar pravardę.`);
-          return;
+        // Sufokusuojame naujai pridėtą vardo laukelį
+        const inputs = participantsRowsEl.querySelectorAll('input');
+        if (inputs.length >= 2) {
+          inputs[inputs.length - 2].focus();
         }
-
-        state.participants.push(raw);
-        participantInput.value = '';
-        participantInput.focus();
-        renderParticipants();
-      }
-
-      function removeParticipant(index) {
-        hideAlert();
-        const removedName = state.participants[index];
-        state.participants.splice(index, 1);
-
-        // Pašaliname ir su šiuo žmogumi susijusias išimtis
-        state.exclusions = state.exclusions.filter(
-          ([a, b]) => a !== removedName && b !== removedName
-        );
-        renderParticipants();
       }
 
       function addExclusion() {
@@ -916,16 +920,30 @@
       function runDraw() {
         hideAlert();
 
-        if (state.participants.length < 3) {
-          showAlert('Norint ištraukti burtus, reikia bent 3 dalyvių.');
+        const valid = getValidParticipants();
+
+        if (valid.length < 3) {
+          showAlert('Norint ištraukti burtus, reikia užpildyti bent 3 dalyvių vardus.');
           return;
         }
 
-        const budgetVal = budgetInput.value.trim() || '20';
+        // Patikriname, ar nėra besidubliuojančių vardų
+        const seen = new Set();
+        for (let i = 0; i < valid.length; i++) {
+          const lower = valid[i].name.toLocaleLowerCase('lt');
+          if (seen.has(lower)) {
+            showAlert(`Vardas „${valid[i].name}“ kartojasi. Jei yra du žmonės tokiu pat vardu, pridėkite pavardės raidę ar pravardę.`);
+            return;
+          }
+          seen.add(lower);
+        }
+
+        const names = valid.map((p) => p.name);
+        const greetingMap = new Map(valid.map((p) => [p.name, p.greeting]));
         const preventMutual = noMutualCheckbox.checked;
 
         const pairs = generateSecretSantaDraw(
-          state.participants,
+          names,
           state.exclusions,
           preventMutual
         );
@@ -941,13 +959,11 @@
 
         state.results = pairs.map((pair) => {
           const encoded = encodePayload({
-            g: pair.giver,
+            g: greetingMap.get(pair.giver) || pair.giver,
             r: pair.receiver,
-            b: budgetVal,
           });
           return {
-            giver: pair.giver,
-            receiver: pair.receiver,
+            giverName: pair.giver,
             url: `${baseUrl}#d=${encoded}`,
             copied: false,
           };
@@ -982,15 +998,15 @@
             participantStep2.classList.add('hidden');
             participantStep1.classList.remove('hidden');
 
-            participantGreeting.textContent = `Labas, ${decoded.giver}!`;
+            participantGreeting.textContent = `Labas, ${decoded.greetingName}!`;
             receiverNameDisplay.textContent = decoded.receiver;
-            budgetDisplay.textContent = `${decoded.budget} €`;
+            budgetDisplay.textContent = '20 €';
           }
         } else {
           // Rodyti organizatoriaus langą
           participantView.classList.add('hidden');
           organizerView.classList.remove('hidden');
-          renderParticipants();
+          renderParticipantRows();
         }
       }
 
@@ -1002,13 +1018,7 @@
         participantStep2.classList.remove('hidden');
       });
 
-      addParticipantBtn.addEventListener('click', addParticipant);
-      participantInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          addParticipant();
-        }
-      });
+      addParticipantBtn.addEventListener('click', addParticipantRow);
 
       addExclusionBtn.addEventListener('click', addExclusion);
       drawBtn.addEventListener('click', runDraw);
