@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slaptasis Kalėdų Senelis</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (šventinėms antraštėms) ir Nunito (itin aiškiam tekstui) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: {
+              dark: '#0d1b14',
+              mid: '#14281d',
+              light: '#1e3a2b',
+            },
+            parchment: '#fdfaf5',
+            cranberry: {
+              DEFAULT: '#b8292f',
+              dark: '#961f24',
+              light: '#d63e45',
+            },
+            gold: {
+              DEFAULT: '#c99a49',
+              light: '#e5c481',
+              soft: '#f7eedc',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Nunito"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Pagrindinis jaukus žiemiškas fonas */
+    body {
+      background: radial-gradient(circle at top, #193426 0%, #14281d 45%, #0d1b14 100%);
+      min-height: 100vh;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: #2c241e;
+      overflow-x: hidden;
+    }
+
+    /* Sniego drobė fone */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Popieriaus / pergamento kortelės šešėlis ir auksinis apvadas */
+    .festive-card {
+      background-color: #fdfaf5;
+      border: 1px solid rgba(201, 154, 73, 0.35);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        0 0 0 6px rgba(253, 250, 245, 0.08);
+    }
+
+    /* Voko atplėšimo / vardo pasirodymo animacija */
+    @keyframes revealPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: revealPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Švelnus žvaigždučių mirksėjimas atidarius voką */
+    @keyframes sparkleFloat {
+      0%, 100% {
+        opacity: 0.4;
+        transform: scale(0.9) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(12deg);
+      }
+    }
+
+    .sparkle-1 { animation: sparkleFloat 2.6s ease-in-out infinite; }
+    .sparkle-2 { animation: sparkleFloat 3.1s ease-in-out 0.6s infinite; }
+    .sparkle-3 { animation: sparkleFloat 2.8s ease-in-out 1.2s infinite; }
+
+    /* Švelnus mygtuko spaudimo efektas */
+    .btn-festive {
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-festive:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 antialiased selection:bg-gold-soft selection:text-pine-dark">
+
+  <!-- Švelnaus krentančio sniego fonas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Pagrindinis turinio konteineris -->
+  <main class="relative z-10 w-full flex flex-col items-center justify-center my-auto">
+
+    <!-- =========================================================
+         1. DALYVIO LANGAS (rodomas tik kai nuorodoje yra #d=...)
+         Itin švarus, aiškus, be jokio vizualinio triukšmo
+         ========================================================= -->
+    <section id="participant-view" class="hidden w-full max-w-md mx-auto">
+      <div class="festive-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+
+        <!-- Dekoratyvinė auksinė linija viršuje -->
+        <div class="w-16 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-6 rounded-full"></div>
+
+        <!-- 1 žingsnis: Prieš atplėšiant voką -->
+        <div id="participant-step-1">
+          <!-- Jaukus bugienio / dovanos SVG simbolis -->
+          <div class="mx-auto w-20 h-20 rounded-full bg-gold-soft flex items-center justify-center mb-6 border border-gold/30 shadow-inner">
+            <svg class="w-11 h-11 text-cranberry" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="8" y="20" width="32" height="22" rx="4" fill="#b8292f" fill-opacity="0.12" stroke="#b8292f" stroke-width="2.5"/>
+              <rect x="5" y="13" width="38" height="8" rx="3" fill="#fdfaf5" stroke="#b8292f" stroke-width="2.5"/>
+              <path d="M24 13V42" stroke="#c99a49" stroke-width="3" stroke-linecap="round"/>
+              <path d="M24 13C24 13 21 6 16 7C12.5 7.7 13 13 18 13H24Z" fill="#c99a49" fill-opacity="0.25" stroke="#c99a49" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M24 13C24 13 27 6 32 7C35.5 7.7 35 13 30 13H24Z" fill="#c99a49" fill-opacity="0.25" stroke="#c99a49" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <h1 id="participant-greeting" class="font-serif text-3xl sm:text-4xl font-bold text-pine-mid mb-4 leading-tight">
+            Labas!
+          </h1>
+
+          <p class="text-lg sm:text-xl text-stone-700 leading-relaxed mb-8">
+            Atėjo metas sužinoti, kam šiemet dovanosi Kalėdų dovaną.
+          </p>
+
+          <!-- Vienintelis didelis ir aiškus mygtukas -->
+          <button
+            id="reveal-btn"
+            type="button"
+            class="btn-festive w-full py-5 px-6 rounded-2xl bg-cranberry hover:bg-cranberry-dark text-white text-xl sm:text-2xl font-bold shadow-lg shadow-cranberry/30 flex items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-4 focus:ring-gold/50"
+          >
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            <span>Atplėšti voką</span>
+          </button>
+        </div>
+
+        <!-- 2 žingsnis: Atplėšus voką (ištrauktas vardas ir biudžetas) -->
+        <div id="participant-step-2" class="hidden animate-reveal py-2">
+          <!-- Švelnios auksinės žvaigždutės -->
+          <div class="flex items-center justify-center gap-4 mb-5" aria-hidden="true">
+            <svg class="w-5 h-5 text-gold sparkle-1" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+            <svg class="w-7 h-7 text-cranberry sparkle-2" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+            <svg class="w-5 h-5 text-gold sparkle-3" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+          </div>
+
+          <p class="text-lg sm:text-xl text-stone-600 font-semibold mb-3">
+            Šiemet dovaną dovanosi:
+          </p>
+
+          <!-- Didelis, ryškus ištraukto žmogaus vardas -->
+          <div class="my-5 py-6 px-4 rounded-2xl bg-white border-2 border-gold/40 shadow-sm">
+            <p id="receiver-name-display" class="font-serif text-4xl sm:text-5xl font-bold text-cranberry break-words leading-tight">
+              —
+            </p>
+          </div>
+
+          <!-- Paprasta biudžeto kortelė -->
+          <div class="inline-flex items-center justify-center gap-2 mt-4 px-6 py-3 rounded-full bg-gold-soft border border-gold/40 text-pine-mid text-lg sm:text-xl font-bold">
+            <span>Dovanos biudžetas:</span>
+            <span id="budget-display" class="text-cranberry">20 €</span>
+          </div>
+        </div>
+
+        <!-- Sugadintos / neteisingos nuorodos pranešimas -->
+        <div id="participant-error" class="hidden py-4">
+          <div class="mx-auto w-16 h-16 rounded-full bg-red-50 flex items-center justify-center mb-5 border border-red-200">
+            <svg class="w-8 h-8 text-cranberry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <p class="text-xl font-bold text-pine-mid leading-relaxed">
+            Oi, ši nuoroda neteisinga. Paprašyk organizatoriaus atsiųsti naują.
+          </p>
+        </div>
+
+        <!-- Dekoratyvinė auksinė linija apačioje -->
+        <div class="w-16 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-8 rounded-full"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. ORGANIZATORIAUS LANGAS (kai nuorodoje nėra #d=...)
+         ========================================================= -->
+    <section id="organizer-view" class="hidden w-full max-w-2xl mx-auto my-4">
+      <div class="festive-card rounded-3xl p-6 sm:p-9">
+
+        <!-- Antraštė -->
+        <header class="text-center mb-8">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gold-soft border border-gold/30 mb-3">
+            <svg class="w-8 h-8 text-pine-mid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L6 10h4l-5 8h14l-5-8h4L12 2z"/>
+              <path d="M12 18v4"/>
+            </svg>
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold text-pine-mid">
+            Slaptasis Kalėdų Senelis
+          </h1>
+          <p class="text-stone-600 font-semibold mt-1 text-base sm:text-lg">
+            Organizatoriaus langas
+          </p>
+        </header>
+
+        <!-- Klaidų pranešimo juosta (vietoje alert) -->
+        <div id="organizer-alert" class="hidden mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-cranberry-dark font-semibold text-base flex items-start gap-3" role="alert">
+          <svg class="w-6 h-6 shrink-0 mt-0.5 text-cranberry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="organizer-alert-text"></span>
+        </div>
+
+        <!-- Nustatymų dalis -->
+        <div id="setup-container" class="space-y-7">
+
+          <!-- 1 skyrius: Dalyviai -->
+          <div class="bg-white/80 rounded-2xl p-5 border border-stone-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="font-serif text-xl font-bold text-pine-mid">
+                1. Dalyviai
+              </h2>
+              <span id="participant-count-badge" class="text-sm font-bold px-3 py-1 rounded-full bg-gold-soft text-pine-mid">
+                Pridėta: 0 (reikia bent 3)
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input
+                id="participant-input"
+                type="text"
+                placeholder="Pvz., Močiutė Ona, Jonas..."
+                maxlength="40"
+                autocomplete="off"
+                class="flex-1 px-4 py-3 rounded-xl border border-stone-300 bg-white text-stone-800 text-base focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold"
+              />
+              <button
+                id="add-participant-btn"
+                type="button"
+                class="btn-festive px-6 py-3 rounded-xl bg-pine-mid hover:bg-pine-light text-white font-bold text-base cursor-pointer shrink-0"
+              >
+                Pridėti
+              </button>
+            </div>
+
+            <!-- Dalyvių sąrašas (žetonai / chips) -->
+            <div id="participants-list" class="flex flex-wrap gap-2 mt-4">
+              <p class="text-stone-400 text-sm italic">Kol kas nepridėta nė vieno šeimos nario.</p>
+            </div>
+          </div>
+
+          <!-- 2 skyrius: Išimtys -->
+          <div class="bg-white/80 rounded-2xl p-5 border border-stone-200/80">
+            <h2 class="font-serif text-xl font-bold text-pine-mid mb-1">
+              2. Išimtys
+            </h2>
+            <p class="text-sm text-stone-600 mb-4">
+              Nurodykite poras, kurios negali ištraukti vienas kito (pvz., sutuoktiniai).
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+              <select
+                id="exclusion-a"
+                class="sm:col-span-4 px-3.5 py-3 rounded-xl border border-stone-300 bg-white text-stone-800 text-base focus:outline-none focus:ring-2 focus:ring-gold"
+                aria-label="Pirmas žmogus"
+              >
+                <option value="">Pasirinkite...</option>
+              </select>
+
+              <div class="sm:col-span-1 text-center text-stone-400 font-bold select-none" aria-hidden="true">
+                ↔
+              </div>
+
+              <select
+                id="exclusion-b"
+                class="sm:col-span-4 px-3.5 py-3 rounded-xl border border-stone-300 bg-white text-stone-800 text-base focus:outline-none focus:ring-2 focus:ring-gold"
+                aria-label="Antras žmogus"
+              >
+                <option value="">Pasirinkite...</option>
+              </select>
+
+              <button
+                id="add-exclusion-btn"
+                type="button"
+                class="sm:col-span-3 btn-festive px-4 py-3 rounded-xl bg-gold-soft hover:bg-gold/30 text-pine-mid border border-gold/40 font-bold text-sm sm:text-base cursor-pointer"
+              >
+                Pridėti išimtį
+              </button>
+            </div>
+
+            <!-- Pridėtų išimčių sąrašas -->
+            <div id="exclusions-list" class="flex flex-wrap gap-2 mt-4"></div>
+
+            <!-- Abipusių porų draudimo varnelė -->
+            <label class="mt-4 pt-4 border-t border-stone-200/80 flex items-start gap-3 cursor-pointer select-none">
+              <input
+                id="no-mutual-checkbox"
+                type="checkbox"
+                checked
+                class="mt-1 w-5 h-5 rounded accent-cranberry cursor-pointer shrink-0"
+              />
+              <span class="text-sm sm:text-base text-stone-700 font-semibold leading-snug">
+                Neleisti abipusių porų (kad du žmonės neištrauktų vienas kito tarpusavyje)
+              </span>
+            </label>
+          </div>
+
+          <!-- 3 skyrius: Biudžetas -->
+          <div class="bg-white/80 rounded-2xl p-5 border border-stone-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-xl font-bold text-pine-mid">
+                3. Dovanos biudžetas
+              </h2>
+              <p class="text-sm text-stone-600">
+                Ši suma bus rodoma dalyviams atplėšus voką.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <input
+                id="budget-input"
+                type="number"
+                min="1"
+                max="10000"
+                value="20"
+                class="w-24 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-800 text-lg font-bold text-center focus:outline-none focus:ring-2 focus:ring-gold"
+                aria-label="Dovanos biudžetas eurais"
+              />
+              <span class="text-xl font-bold text-pine-mid">€</span>
+            </div>
+          </div>
+
+          <!-- Pagrindinis burtų traukimo mygtukas -->
+          <button
+            id="draw-btn"
+            type="button"
+            class="btn-festive w-full py-4 px-6 rounded-2xl bg-cranberry hover:bg-cranberry-dark text-white text-lg sm:text-xl font-bold shadow-lg shadow-cranberry/25 cursor-pointer flex items-center justify-center gap-2.5"
+          >
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+            <span>Ištraukti burtus ir sukurti nuorodas</span>
+          </button>
+        </div>
+
+        <!-- Rezultatų dalis (rodoma ištraukus burtus) -->
+        <div id="results-container" class="hidden space-y-6 animate-reveal">
+          <div class="p-4 rounded-2xl bg-gold-soft/80 border border-gold/40 text-pine-mid text-sm sm:text-base leading-relaxed">
+            <p class="font-bold mb-1">Burtai sėkmingai ištraukti!</p>
+            <p>
+              Nukopijuokite kiekvieną nuorodą ir nusiųskite ją atitinkamam šeimos nariui (pvz., per „Messenger“ ar SMS). Vardai čia paslėpti, todėl galite saugiai dalyvauti ir pats.
+            </p>
+          </div>
+
+          <!-- Slaptų nuorodų sąrašas -->
+          <div id="links-list" class="space-y-3"></div>
+
+          <!-- Mygtukas traukti iš naujo -->
+          <div class="pt-4 border-t border-stone-200 flex justify-center">
+            <button
+              id="redraw-btn"
+              type="button"
+              class="btn-festive px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-base cursor-pointer"
+            >
+              Ištraukti iš naujo
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Patvirtinimo langas burtų traukimui iš naujo (vietoje confirm()) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="festive-card rounded-3xl p-6 sm:p-7 max-w-sm w-full text-center animate-reveal">
+      <h3 id="confirm-modal-title" class="font-serif text-2xl font-bold text-pine-mid mb-2">
+        Ištraukti iš naujo?
+      </h3>
+      <p class="text-stone-600 text-base mb-6 leading-relaxed">
+        Dabartinės nuorodos bus panaikintos ir bus sugeneruotos naujos. Jei jau spėjote kam nors išsiųsti nuorodą, ją reikės siųsti iš naujo.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button
+          id="confirm-cancel-btn"
+          type="button"
+          class="btn-festive flex-1 py-3 px-4 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold cursor-pointer"
+        >
+          Atšaukti
+        </button>
+        <button
+          id="confirm-ok-btn"
+          type="button"
+          class="btn-festive flex-1 py-3 px-4 rounded-xl bg-cranberry hover:bg-cranberry-dark text-white font-bold cursor-pointer"
+        >
+          Taip, iš naujo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+         1. ŠIFRAVIMAS IR DEŠIFRAVIMAS (UTF-8 lietuviškoms raidėms + XOR + Base64)
+         ========================================================================= */
+      const SECRET_KEY = 'KaleduSenelis2026!Slaptas';
+
+      /**
+       * Užkoduoja duomenų objektą į URL saugią, žmogui neįskaitomą eilutę.
+       * Palaiko visas lietuviškas raides (ą, č, ę, ė, į, š, ų, ū, ž).
+       */
+      function encodePayload(data) {
+        const jsonStr = JSON.stringify(data);
+        const encoder = new TextEncoder();
+        const bytes = encoder.encode(jsonStr);
+        const keyBytes = encoder.encode(SECRET_KEY);
+
+        const obfuscated = new Uint8Array(bytes.length);
+        for (let i = 0; i < bytes.length; i++) {
+          const k = keyBytes[i % keyBytes.length];
+          obfuscated[i] = bytes[i] ^ k ^ ((i * 31) & 0xff);
+        }
+
+        let binary = '';
+        for (let i = 0; i < obfuscated.length; i++) {
+          binary += String.fromCharCode(obfuscated[i]);
+        }
+
+        // URL-safe Base64 (be +, /, =)
+        return btoa(binary)
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_')
+          .replace(/=+$/, '');
+      }
+
+      /**
+       * Atkoduoja URL eilutę atgal į objektą. Grąžina null, jei nuoroda sugadinta.
+       */
+      function decodePayload(encoded) {
+        try {
+          if (!encoded || typeof encoded !== 'string') return null;
+
+          let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+          while (base64.length % 4 !== 0) {
+            base64 += '=';
+          }
+
+          const binary = atob(base64);
+          const obfuscated = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) {
+            obfuscated[i] = binary.charCodeAt(i);
+          }
+
+          const encoder = new TextEncoder();
+          const keyBytes = encoder.encode(SECRET_KEY);
+          const bytes = new Uint8Array(obfuscated.length);
+
+          for (let i = 0; i < obfuscated.length; i++) {
+            const k = keyBytes[i % keyBytes.length];
+            bytes[i] = obfuscated[i] ^ k ^ ((i * 31) & 0xff);
+          }
+
+          const decoder = new TextDecoder('utf-8', { fatal: true });
+          const jsonStr = decoder.decode(bytes);
+          const parsed = JSON.parse(jsonStr);
+
+          // Patikriname, ar yra visi būtini laukai
+          if (
+            !parsed ||
+            typeof parsed.g !== 'string' ||
+            typeof parsed.r !== 'string' ||
+            !parsed.g.trim() ||
+            !parsed.r.trim()
+          ) {
+            return null;
+          }
+
+          return {
+            giver: parsed.g,
+            receiver: parsed.r,
+            budget: parsed.b !== undefined && parsed.b !== null ? String(parsed.b) : '20',
+          };
+        } catch (err) {
+          return null;
+        }
+      }
+
+      /* =========================================================================
+         2. BURTŲ TRAUKIMO ALGORITMAS (Atsitiktinis backtracking)
+         Užtikrina:
+         - Niekas neištraukia savęs
+         - Laikomasi visų abipusių išimčių
+         - Jei pažymėta, draudžiamos 2 žmonių abipusės poros (A->B ir B->A)
+         ========================================================================= */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function generateSecretSantaDraw(participants, exclusions, preventMutualPairs) {
+        const n = participants.length;
+        if (n < 3) return null;
+
+        // Sudarome greitą išimčių paieškos žemėlapį (abipusį)
+        const excludedSet = new Set();
+        exclusions.forEach(([a, b]) => {
+          excludedSet.add(`${a}|||${b}`);
+          excludedSet.add(`${b}|||${a}`);
+        });
+
+        // Atsitiktine tvarka surikiuojame dalyvius, kad paieška būtų visiškai atsitiktinė
+        const givers = shuffleArray(participants);
+        const assigned = new Map(); // giver -> receiver
+        const usedReceivers = new Set();
+
+        let steps = 0;
+        const MAX_STEPS = 50000;
+
+        function backtrack(index) {
+          steps++;
+          if (steps > MAX_STEPS) return false;
+          if (index === n) return true;
+
+          const giver = givers[index];
+          const candidates = shuffleArray(participants);
+
+          for (let i = 0; i < candidates.length; i++) {
+            const receiver = candidates[i];
+
+            // 1. Negalima ištraukti savęs
+            if (receiver === giver) continue;
+
+            // 2. Gavėjas jau turi dovanotoją
+            if (usedReceivers.has(receiver)) continue;
+
+            // 3. Abipusė išimtis
+            if (excludedSet.has(`${giver}|||${receiver}`)) continue;
+
+            // 4. Abipusės poros draudimas (A->B ir B->A)
+            if (preventMutualPairs && assigned.get(receiver) === giver) continue;
+
+            assigned.set(giver, receiver);
+            usedReceivers.add(receiver);
+
+            if (backtrack(index + 1)) {
+              return true;
+            }
+
+            assigned.delete(giver);
+            usedReceivers.delete(receiver);
+          }
+
+          return false;
+        }
+
+        if (backtrack(0)) {
+          // Grąžiname pradine dalyvių įvedimo tvarka
+          return participants.map((giver) => ({
+            giver,
+            receiver: assigned.get(giver),
+          }));
+        }
+
+        return null;
+      }
+
+      /* =========================================================================
+         3. BŪSENA IR DOM ELEMENTAI
+         ========================================================================= */
+      const state = {
+        participants: [],
+        exclusions: [], // masyvas porų: [vardasA, vardasB]
+        results: [],    // [{ giver, receiver, url, copied }]
+      };
+
+      // Vaizdų konteineriai
+      const participantView = document.getElementById('participant-view');
+      const organizerView = document.getElementById('organizer-view');
+
+      // Dalyvio lango elementai
+      const participantStep1 = document.getElementById('participant-step-1');
+      const participantStep2 = document.getElementById('participant-step-2');
+      const participantError = document.getElementById('participant-error');
+      const participantGreeting = document.getElementById('participant-greeting');
+      const revealBtn = document.getElementById('reveal-btn');
+      const receiverNameDisplay = document.getElementById('receiver-name-display');
+      const budgetDisplay = document.getElementById('budget-display');
+
+      // Organizatoriaus lango elementai
+      const organizerAlert = document.getElementById('organizer-alert');
+      const organizerAlertText = document.getElementById('organizer-alert-text');
+      const setupContainer = document.getElementById('setup-container');
+      const resultsContainer = document.getElementById('results-container');
+
+      const participantInput = document.getElementById('participant-input');
+      const addParticipantBtn = document.getElementById('add-participant-btn');
+      const participantsList = document.getElementById('participants-list');
+      const participantCountBadge = document.getElementById('participant-count-badge');
+
+      const exclusionA = document.getElementById('exclusion-a');
+      const exclusionB = document.getElementById('exclusion-b');
+      const addExclusionBtn = document.getElementById('add-exclusion-btn');
+      const exclusionsList = document.getElementById('exclusions-list');
+      const noMutualCheckbox = document.getElementById('no-mutual-checkbox');
+
+      const budgetInput = document.getElementById('budget-input');
+      const drawBtn = document.getElementById('draw-btn');
+      const linksList = document.getElementById('links-list');
+      const redrawBtn = document.getElementById('redraw-btn');
+
+      // Patvirtinimo modalas
+      const confirmModal = document.getElementById('confirm-modal');
+      const confirmCancelBtn = document.getElementById('confirm-cancel-btn');
+      const confirmOkBtn = document.getElementById('confirm-ok-btn');
+
+      /* =========================================================================
+         4. PAGALBINĖS FUNKCIJOS (Pranešimai, Kopijavimas)
+         ========================================================================= */
+      function showAlert(message) {
+        organizerAlertText.textContent = message;
+        organizerAlert.classList.remove('hidden');
+        organizerAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideAlert() {
+        organizerAlert.classList.add('hidden');
+      }
+
+      /**
+       * Patikimas teksto kopijavimas į iškarpinę (veikia ir iframe, ir mobiliuosiuose).
+       */
+      function copyTextToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+
+        textarea.focus();
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+
+        let success = false;
+        try {
+          success = document.execCommand('copy');
+        } catch (err) {
+          success = false;
+        }
+        document.body.removeChild(textarea);
+        return success;
+      }
+
+      /* =========================================================================
+         5. ORGANIZATORIAUS SĄSAJOS ATVAIZDAVIMAS
+         ========================================================================= */
+      function renderParticipants() {
+        const count = state.participants.length;
+        if (count < 3) {
+          participantCountBadge.textContent = `Pridėta: ${count} (reikia bent 3)`;
+          participantCountBadge.className = 'text-sm font-bold px-3 py-1 rounded-full bg-gold-soft text-pine-mid';
+        } else {
+          participantCountBadge.textContent = `Pridėta: ${count}`;
+          participantCountBadge.className = 'text-sm font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900';
+        }
+
+        participantsList.innerHTML = '';
+
+        if (count === 0) {
+          const emptyMsg = document.createElement('p');
+          emptyMsg.className = 'text-stone-400 text-sm italic';
+          emptyMsg.textContent = 'Kol kas nepridėta nė vieno šeimos nario.';
+          participantsList.appendChild(emptyMsg);
+        } else {
+          state.participants.forEach((name, index) => {
+            const chip = document.createElement('span');
+            chip.className =
+              'inline-flex items-center gap-2 pl-3.5 pr-2 py-1.5 rounded-full bg-gold-soft/80 border border-gold/40 text-pine-mid font-bold text-sm sm:text-base';
+
+            const textSpan = document.createElement('span');
+            textSpan.textContent = name;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className =
+              'w-6 h-6 rounded-full hover:bg-cranberry hover:text-white text-stone-500 flex items-center justify-center transition-colors cursor-pointer font-bold leading-none';
+            removeBtn.setAttribute('aria-label', `Pašalinti ${name}`);
+            removeBtn.textContent = '×';
+            removeBtn.addEventListener('click', () => removeParticipant(index));
+
+            chip.appendChild(textSpan);
+            chip.appendChild(removeBtn);
+            participantsList.appendChild(chip);
+          });
+        }
+
+        renderExclusionSelects();
+        renderExclusions();
+      }
+
+      function renderExclusionSelects() {
+        const prevA = exclusionA.value;
+        const prevB = exclusionB.value;
+
+        [exclusionA, exclusionB].forEach((select, idx) => {
+          select.innerHTML = '';
+          const defaultOpt = document.createElement('option');
+          defaultOpt.value = '';
+          defaultOpt.textContent = idx === 0 ? 'Pirmas žmogus...' : 'Antras žmogus...';
+          select.appendChild(defaultOpt);
+
+          state.participants.forEach((name) => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            select.appendChild(opt);
+          });
+        });
+
+        if (state.participants.includes(prevA)) exclusionA.value = prevA;
+        if (state.participants.includes(prevB)) exclusionB.value = prevB;
+      }
+
+      function renderExclusions() {
+        exclusionsList.innerHTML = '';
+
+        state.exclusions.forEach(([a, b], index) => {
+          const pill = document.createElement('span');
+          pill.className =
+            'inline-flex items-center gap-2 pl-3.5 pr-2 py-1.5 rounded-full bg-red-50 border border-red-200 text-cranberry-dark font-semibold text-sm';
+
+          const label = document.createElement('span');
+          label.textContent = `${a} ↔ ${b}`;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className =
+            'w-6 h-6 rounded-full hover:bg-cranberry hover:text-white text-cranberry flex items-center justify-center transition-colors cursor-pointer font-bold leading-none';
+          removeBtn.setAttribute('aria-label', `Pašalinti išimtį ${a} ir ${b}`);
+          removeBtn.textContent = '×';
+          removeBtn.addEventListener('click', () => {
+            state.exclusions.splice(index, 1);
+            renderExclusions();
+            hideAlert();
+          });
+
+          pill.appendChild(label);
+          pill.appendChild(removeBtn);
+          exclusionsList.appendChild(pill);
+        });
+      }
+
+      function renderResults() {
+        linksList.innerHTML = '';
+
+        state.results.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className =
+            'flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-stone-200 shadow-xs';
+
+          const nameEl = document.createElement('div');
+          nameEl.className = 'flex items-center gap-3';
+
+          const badge = document.createElement('span');
+          badge.className =
+            'w-9 h-9 rounded-full bg-gold-soft text-pine-mid font-bold flex items-center justify-center shrink-0 text-sm';
+          badge.textContent = String(index + 1);
+
+          const nameText = document.createElement('span');
+          nameText.className = 'font-bold text-lg text-pine-mid break-words';
+          nameText.textContent = item.giver;
+
+          nameEl.appendChild(badge);
+          nameEl.appendChild(nameText);
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = item.copied
+            ? 'btn-festive px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base cursor-pointer shrink-0 flex items-center justify-center gap-2'
+            : 'btn-festive px-5 py-3 rounded-xl bg-pine-mid hover:bg-pine-light text-white font-bold text-base cursor-pointer shrink-0 flex items-center justify-center gap-2';
+
+          copyBtn.textContent = item.copied ? 'Nukopijuota ✓' : 'Kopijuoti nuorodą';
+
+          copyBtn.addEventListener('click', () => {
+            const ok = copyTextToClipboard(item.url);
+            if (ok) {
+              item.copied = true;
+              renderResults();
+            } else {
+              showAlert('Nepavyko automatiškai nukopijuoti. Pabandykite dar kartą.');
+            }
+          });
+
+          row.appendChild(nameEl);
+          row.appendChild(copyBtn);
+          linksList.appendChild(row);
+        });
+      }
+
+      /* =========================================================================
+         6. ORGANIZATORIAUS VEIKSMAI
+         ========================================================================= */
+      function addParticipant() {
+        hideAlert();
+        const raw = participantInput.value.trim();
+        if (!raw) return;
+
+        // Tikriname, ar toks vardas jau yra (nepaisant didžiųjų/mažųjų raidžių)
+        const exists = state.participants.some(
+          (p) => p.toLocaleLowerCase('lt') === raw.toLocaleLowerCase('lt')
+        );
+
+        if (exists) {
+          showAlert(`Dalyvis „${raw}“ jau yra sąraše. Jei yra du žmonės tokiu pat vardu, pridėkite pavardės raidę ar pravardę.`);
+          return;
+        }
+
+        state.participants.push(raw);
+        participantInput.value = '';
+        participantInput.focus();
+        renderParticipants();
+      }
+
+      function removeParticipant(index) {
+        hideAlert();
+        const removedName = state.participants[index];
+        state.participants.splice(index, 1);
+
+        // Pašaliname ir su šiuo žmogumi susijusias išimtis
+        state.exclusions = state.exclusions.filter(
+          ([a, b]) => a !== removedName && b !== removedName
+        );
+        renderParticipants();
+      }
+
+      function addExclusion() {
+        hideAlert();
+        const a = exclusionA.value;
+        const b = exclusionB.value;
+
+        if (!a || !b) {
+          showAlert('Pasirinkite abu žmones, kad pridėtumėte išimtį.');
+          return;
+        }
+        if (a === b) {
+          showAlert('Pasirinkite du skirtingus žmones.');
+          return;
+        }
+
+        const alreadyExists = state.exclusions.some(
+          ([x, y]) => (x === a && y === b) || (x === b && y === a)
+        );
+
+        if (alreadyExists) {
+          showAlert('Ši išimtis jau pridėta.');
+          return;
+        }
+
+        state.exclusions.push([a, b]);
+        exclusionA.value = '';
+        exclusionB.value = '';
+        renderExclusions();
+      }
+
+      function runDraw() {
+        hideAlert();
+
+        if (state.participants.length < 3) {
+          showAlert('Norint ištraukti burtus, reikia bent 3 dalyvių.');
+          return;
+        }
+
+        const budgetVal = budgetInput.value.trim() || '20';
+        const preventMutual = noMutualCheckbox.checked;
+
+        const pairs = generateSecretSantaDraw(
+          state.participants,
+          state.exclusions,
+          preventMutual
+        );
+
+        if (!pairs) {
+          showAlert(
+            'Pagal nurodytas išimtis neįmanoma sudaryti derinio. Pabandykite pašalinti vieną išimtį arba nuimti varnelę nuo abipusių porų draudimo.'
+          );
+          return;
+        }
+
+        const baseUrl = window.location.href.split('#')[0];
+
+        state.results = pairs.map((pair) => {
+          const encoded = encodePayload({
+            g: pair.giver,
+            r: pair.receiver,
+            b: budgetVal,
+          });
+          return {
+            giver: pair.giver,
+            receiver: pair.receiver,
+            url: `${baseUrl}#d=${encoded}`,
+            copied: false,
+          };
+        });
+
+        setupContainer.classList.add('hidden');
+        resultsContainer.classList.remove('hidden');
+        renderResults();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* =========================================================================
+         7. MARŠRUTIZAVIMAS (DALYVIO VS. ORGANIZATORIAUS LANGAS)
+         ========================================================================= */
+      function initRoute() {
+        const hash = window.location.hash || '';
+
+        if (hash.startsWith('#d=')) {
+          // Rodyti tik dalyvio langą
+          organizerView.classList.add('hidden');
+          participantView.classList.remove('hidden');
+
+          const encodedData = hash.slice(3);
+          const decoded = decodePayload(encodedData);
+
+          if (!decoded) {
+            participantStep1.classList.add('hidden');
+            participantStep2.classList.add('hidden');
+            participantError.classList.remove('hidden');
+          } else {
+            participantError.classList.add('hidden');
+            participantStep2.classList.add('hidden');
+            participantStep1.classList.remove('hidden');
+
+            participantGreeting.textContent = `Labas, ${decoded.giver}!`;
+            receiverNameDisplay.textContent = decoded.receiver;
+            budgetDisplay.textContent = `${decoded.budget} €`;
+          }
+        } else {
+          // Rodyti organizatoriaus langą
+          participantView.classList.add('hidden');
+          organizerView.classList.remove('hidden');
+          renderParticipants();
+        }
+      }
+
+      /* =========================================================================
+         8. ĮVYKIŲ KLAUSYTOJAI
+         ========================================================================= */
+      revealBtn.addEventListener('click', () => {
+        participantStep1.classList.add('hidden');
+        participantStep2.classList.remove('hidden');
+      });
+
+      addParticipantBtn.addEventListener('click', addParticipant);
+      participantInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addParticipant();
+        }
+      });
+
+      addExclusionBtn.addEventListener('click', addExclusion);
+      drawBtn.addEventListener('click', runDraw);
+
+      // Patvirtinimo modalas burtų traukimui iš naujo
+      redrawBtn.addEventListener('click', () => {
+        confirmModal.classList.remove('hidden');
+      });
+
+      confirmCancelBtn.addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+      });
+
+      confirmOkBtn.addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        resultsContainer.classList.add('hidden');
+        setupContainer.classList.remove('hidden');
+        hideAlert();
+      });
+
+      // Uždaryti modalą paspaudus už jo ribų
+      confirmModal.addEventListener('click', (e) => {
+        if (e.target === confirmModal) {
+          confirmModal.classList.add('hidden');
+        }
+      });
+
+      window.addEventListener('hashchange', initRoute);
+
+      /* =========================================================================
+         9. ŠVELNAUS SNIEGO ANIMACIJA FONE (Canvas)
+         ========================================================================= */
+      function initSnowfall() {
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let flakes = [];
+
+        function resizeCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = width;
+          canvas.height = height;
+
+          const targetCount = Math.min(65, Math.max(25, Math.floor(width / 22)));
+          if (flakes.length === 0) {
+            for (let i = 0; i < targetCount; i++) {
+              flakes.push(createFlake(true));
+            }
+          }
+        }
+
+        function createFlake(randomY) {
+          return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : -10,
+            radius: Math.random() * 2.2 + 1.1,
+            speedY: Math.random() * 0.55 + 0.25,
+            driftX: Math.random() * 0.4 - 0.2,
+            phase: Math.random() * Math.PI * 2,
+            opacity: Math.random() * 0.45 + 0.2,
+          };
+        }
+
+        function animateSnow() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.y += f.speedY;
+            f.phase += 0.01;
+            f.x += Math.sin(f.phase) * 0.25 + f.driftX;
+
+            if (f.y > height + 10) {
+              flakes[i] = createFlake(false);
+            }
+            if (f.x > width + 10) f.x = -10;
+            if (f.x < -10) f.x = width + 10;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
+            ctx.fill();
+          }
+
+          requestAnimationFrame(animateSnow);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        animateSnow();
+      }
+
+      /* Paleidžiame svetainę užsikrovus langui */
+      window.onload = function () {
+        initRoute();
+        initSnowfall();
+      };
+    })();
+  </script>
+</body>
+</html>
